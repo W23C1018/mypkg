@@ -1,0 +1,18 @@
+name: test
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: ros:jazzy
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ros2_ws/src/mypkg
+      - uses: actions/checkout@v4
+        with:
+          repository: W23C1018/person_msgs
+          path: ros2_ws/src/person_msgs
+      - name: build and test
+        run: bash -xv ./ros2_ws/src/mypkg/test/test.bash $GITHUB_WORKSPACE
