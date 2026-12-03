@@ -3,20 +3,24 @@
 
 import rclpy
 from rclpy.node import Node
-from person_msgs.srv import Query
-
-rclpy.init()
-node = Node("talker")
+from std_msgs.msg import Int16
 
 
-def cb(request, response):
-    if request.name == "猪股柊介":
-        response.age = 21
-    else:
-        response.age = 255
-    return response
+class Talker(Node):
+    def __init__(self):
+        super().__init__("talker")
+        self.pub = self.create_publisher(Int16, "countup", 10)
+        self.create_timer(0.5, self.cb)
+        self.n = 0
+
+    def cb(self):
+        msg = Int16()
+        msg.data = self.n
+        self.pub.publish(msg)
+        self.n += 1
 
 
 def main():
-    srv = node.create_service(Query, "query", cb)
+    rclpy.init()
+    node = Talker()
     rclpy.spin(node)
